@@ -83,6 +83,51 @@ SecretConfig.fetch("mysql/port") { 3306 }
 **What to do:** code that relies on `fetch(key) { ... }` raising must drop the block to keep raising.
 This is worth grepping for, since v1 code would only have written a bare block by mistake.
 
+### Custom `${...}` tokens must be declared
+
+A token used to be dispatched to any method the interpolator responded to, which included every method
+inherited from `Object`. A value of `${send:eval,...}` in the central store therefore ran arbitrary code
+in every process that loaded it. Dispatch now goes through an explicit list, and every documented token
+is unchanged.
+
+**What to do:** only code that subclasses `SettingInterpolator` or `StringInterpolator` to add a token
+is affected. Declare each added method, or `${name}` stops resolving:
+
+~~~ruby
+class MyInterpolator < SecretConfig::SettingInterpolator
+  interpolation :region
+
+  def region(default = "us-east-1")
+    ENV.fetch("AWS_REGION", default)
+  end
+end
+~~~
+
+See [Adding a token](interpolation#adding-a-token).
+
+### `--diff` masks secrets by default
+
+`--diff` now masks passwords and keys as `[FILTERED]`, the way `--export` always has. Values are masked
+only when printed, after the comparison, so a secret that changed is still reported as changed.
+
+~~~
+mysql/password:
+- [FILTERED]
++ [FILTERED]
+~~~
+
+**What to do:** a script that reads `--diff` output and needs the real values must add `--no-filter`.
+
+### New files are readable only by their owner
+
+The file provider, when it creates a file, and `--export --file` both create the file with mode `0600`.
+They used to follow the umask, which on most systems made the file readable by every user on the
+machine. A file that already exists keeps its mode, and a warning naming it is printed if other users
+can read it.
+
+**What to do:** if another user or group, such as a deploy user, needs to read a file that one of these
+creates, widen it with `chmod` after it is written. See [Permissions](providers#permissions).
+
 ### `$(random)` is renamed to `__generate__`
 
 A single character separated `$(random)` from the `${random}` interpolation, and the two behave very
@@ -128,6 +173,10 @@ export SECRET_CONFIG_SILENCE_DEPRECATIONS=1
 
 Not breaking, but worth adopting:
 
+* **An AWS Secrets Manager provider**, selected with `:secrets_manager` or
+  `secret-config --provider secrets_manager`, in beta. It holds one setting per secret, so a tree can
+  move between it and the Parameter Store unchanged. It costs more than the Parameter Store; see
+  [Providers](providers#secrets-manager-provider) before choosing it.
 * **`secret-config --provider file`** works for every command except `--console`, so imports, exports and
   diffs can be run against a local YAML file with no AWS credentials. See [Command Line](cli).
 * **`Providers::File` is writable.** `set` and `delete` work against a file, and a file no longer has to

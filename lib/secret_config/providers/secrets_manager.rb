@@ -8,8 +8,7 @@ module SecretConfig
   module Providers
     # Use AWS Secrets Manager for Centralized Configuration / Secrets Management
     #
-    # Beta. Feedback is wanted on https://github.com/reidmorrison/secret_config/issues/8, in particular
-    # on whether one secret per setting is the right layout for the way Secrets Manager is actually used.
+    # Beta: complete and tested, but without the production mileage of the other providers.
     #
     # One secret holds one setting, so that the tree is laid out exactly as it is in the SSM Parameter
     # Store and the two providers are interchangeable. Secrets Manager charges per secret per month,
