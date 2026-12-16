@@ -2685,7 +2685,8 @@ in every process that loaded it. Dispatch now goes through an explicit list, and
 is unchanged.
 
 **What to do:** only code that subclasses `SettingInterpolator` or `StringInterpolator` to add a token
-is affected. Declare each added method, or `${name}` stops resolving:
+is affected. Declare each added method. A token that is not declared raises
+`SecretConfig::InvalidInterpolation` when the configuration loads, so the application will not start:
 
 ~~~ruby
 class MyInterpolator < SecretConfig::SettingInterpolator
@@ -2716,8 +2717,8 @@ mysql/password:
 
 The file provider, when it creates a file, and `--export --file` both create the file with mode `0600`.
 They used to follow the umask, which on most systems made the file readable by every user on the
-machine. A file that already exists keeps its mode, and a warning naming it is printed if other users
-can read it.
+machine. A file that already exists keeps its mode; when one is written to and other users can read it,
+a warning naming it is printed.
 
 **What to do:** if another user or group, such as a deploy user, needs to read a file that one of these
 creates, widen it with `chmod` after it is written. See [Permissions](providers#permissions).
