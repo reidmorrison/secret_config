@@ -28,6 +28,6 @@ Key facts:
 
 ## Optional
 
-- [Upgrading](https://raw.githubusercontent.com/reidmorrison/secret_config/main/docs/upgrading.md): Breaking changes per major version, including the v2 changes to `key?`, environment variable caching and `fetch` blocks, and the `$(random)` to `__generate__` rename.
+- [Upgrading](https://raw.githubusercontent.com/reidmorrison/secret_config/main/docs/upgrading.md): Breaking changes per major version, including the v2 changes to `key?`, environment variable caching and `fetch` blocks, declaring custom interpolation tokens, `--diff` masking secrets by default, new files created with mode `0600`, and the `$(random)` to `__generate__` rename.
 - [README](https://raw.githubusercontent.com/reidmorrison/secret_config/main/README.md): Project overview and links.
 - [CHANGELOG](https://raw.githubusercontent.com/reidmorrison/secret_config/main/CHANGELOG.md): The complete change record.

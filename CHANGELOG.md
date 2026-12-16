@@ -5,9 +5,7 @@ All notable changes to this project are documented in this file.
 This project adheres to [Semantic Versioning](https://semver.org/). Entries for releases up to and
 including v1.0.0 were reconstructed from the git history and are summaries rather than exhaustive lists.
 
-## Unreleased
-
-Targeted at v2, since it carries breaking changes.
+## [2.0.0] - 2026-12-15
 
 ### Security
 
@@ -86,9 +84,8 @@ Set `SECRET_CONFIG_SILENCE_DEPRECATIONS` to any value to suppress these warnings
 
 ### Added
 
-- An AWS Secrets Manager provider, selected with `:secrets_manager`, **in beta while feedback is
-  gathered on [issue 8](https://github.com/reidmorrison/secret_config/issues/8)**, holding one setting per secret so
-  that a tree can move between it and the Parameter Store unchanged. It needs the
+- An AWS Secrets Manager provider, selected with `:secrets_manager`, **in beta**, holding one setting
+  per secret so that a tree can move between it and the Parameter Store unchanged. It needs the
   `aws-sdk-secretsmanager` gem, which stays an optional dependency, and takes the same `key_id:` and
   `key_alias:` arguments as the SSM provider. Two differences are worth knowing before choosing it:
   Secrets Manager charges per secret per month, and a delete is scheduled rather than immediate, so the
@@ -393,6 +390,7 @@ Set `SECRET_CONFIG_SILENCE_DEPRECATIONS` to any value to suppress these warnings
 
 Initial release.
 
+[2.0.0]: https://github.com/reidmorrison/secret_config/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/reidmorrison/secret_config/compare/v0.10.4...v1.0.0
 [0.10.4]: https://github.com/reidmorrison/secret_config/compare/v0.10.3...v0.10.4
 [0.10.3]: https://github.com/reidmorrison/secret_config/compare/v0.9.0...v0.10.3

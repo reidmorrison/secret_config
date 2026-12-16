@@ -264,12 +264,8 @@ month, which at the granularity of an application's entire configuration adds up
 
 ## Secrets Manager provider
 
-**This provider is beta, and feedback is wanted.** It is complete and tested, but it has not yet had
-the production mileage the other two have, and one design decision in particular is worth hearing about
-before it settles: whether one secret per setting is the right layout, given that Secrets Manager users
-often keep many related values in a single JSON document. If you are using it, please say so on
-[issue 8](https://github.com/reidmorrison/secret_config/issues/8), along with anything that did not
-behave the way the Parameter Store provider would have.
+**This provider is beta.** It is complete and tested, but it has not yet had the production mileage
+the other two have.
 
 Reads and writes AWS Secrets Manager. One secret holds one setting, laid out under a path exactly as
 the Parameter Store tree is, so the two providers are interchangeable.
